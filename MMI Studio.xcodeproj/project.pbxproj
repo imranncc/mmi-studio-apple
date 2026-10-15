@@ -1,0 +1,486 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		4139F23793F8826ADEB0703D /* StudioModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9BC69ABB4527B7512A6ACE3 /* StudioModel.swift */; };
+		5BAF915917D03C9D0EF823BA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1603A16D667F9D6E7CF1DFC2 /* Assets.xcassets */; };
+		72391B04690609ED3886AA2B /* MMICore in Frameworks */ = {isa = PBXBuildFile; productRef = A5EBEF85B19160C01E4585C4 /* MMICore */; };
+		742BF2022F95F3D7863902F1 /* DeviceTranscriber.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3B552F933FD2F6BBD7961F6 /* DeviceTranscriber.swift */; };
+		86D852E85C983B1C6A8EFB81 /* LoopbackSignIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7985CEC6A37D6EF5247B7C26 /* LoopbackSignIn.swift */; };
+		9C1843C3FCEEDA90AB548538 /* MMICore in Frameworks */ = {isa = PBXBuildFile; productRef = 003486C4E711C71DBBDEB126 /* MMICore */; };
+		B9CE5895DE7E1BAAC379A08B /* DeviceTranscriber.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3B552F933FD2F6BBD7961F6 /* DeviceTranscriber.swift */; };
+		BCFD369B7A753F9FF69082DC /* StudioWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2844C486778D10FDEADBF48D /* StudioWebView.swift */; };
+		C4AD0148E6CD53F15B236D66 /* LoopbackSignIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7985CEC6A37D6EF5247B7C26 /* LoopbackSignIn.swift */; };
+		C7F31C6E945868D0CA8EA96F /* StudioModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9BC69ABB4527B7512A6ACE3 /* StudioModel.swift */; };
+		D2C8EE3FCA78B796522A8601 /* MMIStudioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9A167961D058662A3DCAC60 /* MMIStudioApp.swift */; };
+		D867C2E6EA3F0E909205E118 /* StudioWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2844C486778D10FDEADBF48D /* StudioWebView.swift */; };
+		D97CDECF5247212185626DC2 /* MMIStudioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9A167961D058662A3DCAC60 /* MMIStudioApp.swift */; };
+		EC46EE57079AF1CDEF7C5F05 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1603A16D667F9D6E7CF1DFC2 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		10E6458FEED41805EDAE29A2 /* MMI Studio Mac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "MMI Studio Mac.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		1603A16D667F9D6E7CF1DFC2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		2844C486778D10FDEADBF48D /* StudioWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioWebView.swift; sourceTree = "<group>"; };
+		7985CEC6A37D6EF5247B7C26 /* LoopbackSignIn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoopbackSignIn.swift; sourceTree = "<group>"; };
+		B85000C8B5178640E5868000 /* MMI Studio iOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "MMI Studio iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		B9BC69ABB4527B7512A6ACE3 /* StudioModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioModel.swift; sourceTree = "<group>"; };
+		C3B552F933FD2F6BBD7961F6 /* DeviceTranscriber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceTranscriber.swift; sourceTree = "<group>"; };
+		C9A167961D058662A3DCAC60 /* MMIStudioApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MMIStudioApp.swift; sourceTree = "<group>"; };
+		D9C18EE34F75377A77A450B3 /* MMI Studio Apple */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "MMI Studio Apple"; path = .; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		2266C39C7A029253992E2810 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				72391B04690609ED3886AA2B /* MMICore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2948DC2589F583B14A5B99AF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9C1843C3FCEEDA90AB548538 /* MMICore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		090B910AAEF425398AAC8B63 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				D9C18EE34F75377A77A450B3 /* MMI Studio Apple */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		14CC78AECEEC122551332258 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B85000C8B5178640E5868000 /* MMI Studio iOS.app */,
+				10E6458FEED41805EDAE29A2 /* MMI Studio Mac.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B44CAE673B1DD6CEA7B7F047 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				1603A16D667F9D6E7CF1DFC2 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		CF37243C65BAD0207B6053F4 = {
+			isa = PBXGroup;
+			children = (
+				E88D500752109CB1ADEF3D21 /* MMIStudio */,
+				090B910AAEF425398AAC8B63 /* Packages */,
+				B44CAE673B1DD6CEA7B7F047 /* Resources */,
+				14CC78AECEEC122551332258 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E88D500752109CB1ADEF3D21 /* MMIStudio */ = {
+			isa = PBXGroup;
+			children = (
+				C3B552F933FD2F6BBD7961F6 /* DeviceTranscriber.swift */,
+				7985CEC6A37D6EF5247B7C26 /* LoopbackSignIn.swift */,
+				C9A167961D058662A3DCAC60 /* MMIStudioApp.swift */,
+				B9BC69ABB4527B7512A6ACE3 /* StudioModel.swift */,
+				2844C486778D10FDEADBF48D /* StudioWebView.swift */,
+			);
+			name = MMIStudio;
+			path = Sources/MMIStudio;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		7F9FF54C5B09AEF083C9E0FA /* MMI Studio Mac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9741D7298F69B402D8E1E636 /* Build configuration list for PBXNativeTarget "MMI Studio Mac" */;
+			buildPhases = (
+				44AA8FE7E72CA0E498237BD2 /* Sources */,
+				AAA543B012440C9AA94A3476 /* Resources */,
+				2948DC2589F583B14A5B99AF /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "MMI Studio Mac";
+			packageProductDependencies = (
+				003486C4E711C71DBBDEB126 /* MMICore */,
+			);
+			productName = "MMI Studio Mac";
+			productReference = 10E6458FEED41805EDAE29A2 /* MMI Studio Mac.app */;
+			productType = "com.apple.product-type.application";
+		};
+		EB740601FBB7BD7991BE6FCF /* MMI Studio iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 79D5FA43B31F13C048CF8B05 /* Build configuration list for PBXNativeTarget "MMI Studio iOS" */;
+			buildPhases = (
+				DA9CF07D30DFBC21071EEC36 /* Sources */,
+				09EF467F6E036396BCC5F5A6 /* Resources */,
+				2266C39C7A029253992E2810 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "MMI Studio iOS";
+			packageProductDependencies = (
+				A5EBEF85B19160C01E4585C4 /* MMICore */,
+			);
+			productName = "MMI Studio iOS";
+			productReference = B85000C8B5178640E5868000 /* MMI Studio iOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D69E85DAD9EAFF8F99AA68A2 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					7F9FF54C5B09AEF083C9E0FA = {
+						DevelopmentTeam = DUMMYTEAM1;
+						ProvisioningStyle = Automatic;
+					};
+					EB740601FBB7BD7991BE6FCF = {
+						DevelopmentTeam = DUMMYTEAM1;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 1A268BB20EC3854DF84E5161 /* Build configuration list for PBXProject "MMI Studio" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = CF37243C65BAD0207B6053F4;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				54076A038C2D2AD10639F66D /* XCLocalSwiftPackageReference "." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 14CC78AECEEC122551332258 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				EB740601FBB7BD7991BE6FCF /* MMI Studio iOS */,
+				7F9FF54C5B09AEF083C9E0FA /* MMI Studio Mac */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		09EF467F6E036396BCC5F5A6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5BAF915917D03C9D0EF823BA /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AAA543B012440C9AA94A3476 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EC46EE57079AF1CDEF7C5F05 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		44AA8FE7E72CA0E498237BD2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				742BF2022F95F3D7863902F1 /* DeviceTranscriber.swift in Sources */,
+				C4AD0148E6CD53F15B236D66 /* LoopbackSignIn.swift in Sources */,
+				D2C8EE3FCA78B796522A8601 /* MMIStudioApp.swift in Sources */,
+				4139F23793F8826ADEB0703D /* StudioModel.swift in Sources */,
+				BCFD369B7A753F9FF69082DC /* StudioWebView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DA9CF07D30DFBC21071EEC36 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B9CE5895DE7E1BAAC379A08B /* DeviceTranscriber.swift in Sources */,
+				86D852E85C983B1C6A8EFB81 /* LoopbackSignIn.swift in Sources */,
+				D97CDECF5247212185626DC2 /* MMIStudioApp.swift in Sources */,
+				C7F31C6E945868D0CA8EA96F /* StudioModel.swift in Sources */,
+				D867C2E6EA3F0E909205E118 /* StudioWebView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0848A9680F5B7600E953F53E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = DUMMYTEAM1;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		0FFB577083D3D0E466754D36 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = "Resources/iOS-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.mmistudio;
+				PRODUCT_NAME = "MMI Studio";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		4CC4768B0FC0A92D8BA2C27E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = "Resources/iOS-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.mmistudio;
+				PRODUCT_NAME = "MMI Studio";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5083F90C94890843459567EC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = DUMMYTEAM1;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		69B309BCAF7042FA04D83966 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Resources/macOS.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = "Resources/macOS-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.mmistudio.mac;
+				PRODUCT_NAME = "MMI Studio";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		DCF4A1A1605A577E841BA965 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Resources/macOS.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = "Resources/macOS-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.mmistudio.mac;
+				PRODUCT_NAME = "MMI Studio";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1A268BB20EC3854DF84E5161 /* Build configuration list for PBXProject "MMI Studio" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0848A9680F5B7600E953F53E /* Debug */,
+				5083F90C94890843459567EC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		79D5FA43B31F13C048CF8B05 /* Build configuration list for PBXNativeTarget "MMI Studio iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4CC4768B0FC0A92D8BA2C27E /* Debug */,
+				0FFB577083D3D0E466754D36 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9741D7298F69B402D8E1E636 /* Build configuration list for PBXNativeTarget "MMI Studio Mac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				69B309BCAF7042FA04D83966 /* Debug */,
+				DCF4A1A1605A577E841BA965 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		54076A038C2D2AD10639F66D /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		003486C4E711C71DBBDEB126 /* MMICore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MMICore;
+		};
+		A5EBEF85B19160C01E4585C4 /* MMICore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MMICore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = D69E85DAD9EAFF8F99AA68A2 /* Project object */;
+}

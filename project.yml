@@ -1,0 +1,46 @@
+name: MMI Studio
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: '17.0'
+    macOS: '14.0'
+packages:
+  MMICore:
+    path: .
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    MARKETING_VERSION: '1.0.0'
+    CURRENT_PROJECT_VERSION: '1'
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: DUMMYTEAM1
+targets:
+  MMI Studio iOS:
+    type: application
+    platform: iOS
+    sources: [Sources/MMIStudio, Resources/Assets.xcassets]
+    dependencies:
+      - package: MMICore
+        product: MMICore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.mmistudio
+        PRODUCT_NAME: MMI Studio
+        TARGETED_DEVICE_FAMILY: '1,2'
+        INFOPLIST_FILE: Resources/iOS-Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SUPPORTS_MACCATALYST: NO
+  MMI Studio Mac:
+    type: application
+    platform: macOS
+    sources: [Sources/MMIStudio, Resources/Assets.xcassets]
+    dependencies:
+      - package: MMICore
+        product: MMICore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.mmistudio.mac
+        PRODUCT_NAME: MMI Studio
+        INFOPLIST_FILE: Resources/macOS-Info.plist
+        CODE_SIGN_ENTITLEMENTS: Resources/macOS.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
