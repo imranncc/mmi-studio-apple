@@ -33,7 +33,7 @@ Evidence is retained in the website's ignored `outputs/` directory; synthetic re
 
 - Chrome and the installed native Mac app both passed physical camera/microphone capture and playback in the published Test room (details below). The Codex in-app browser still awaited its separate permission prompt. Human assessment of voice clarity and physical iPhone capture remain unverified.
 - Native Mac authenticated content, the ready host indicator and synced tutor history were verified on October 16. The sign-in recovery steps and remaining reload uncertainty are recorded below.
-- Xcode setup is now complete. Native iOS simulator and signed device builds pass, and the app launches on iOS 17.2 and 26.5 simulators. Physical iPhone installation, owner sign-in and hardware testing remain pending because the device inventory contains no connected physical iPhone. A responsive web/Home Screen app is available separately.
+- Xcode setup is now complete. Native iOS simulator and signed device builds pass, and the app launches on iOS 17.2 and 26.5 simulators. Version 2.0.1 (4) is now available through private TestFlight with the owner invited; see `testflight.md`. Physical iPhone installation, owner sign-in and hardware testing remain pending. USB is no longer required for installation.
 - Offline recordings must finish uploading before switching devices. The Mac must stay awake and online for tutoring/transcription. A sleeping Mac is shown as offline; lessons and already saved work remain available through the hosted studio.
 - No finite test suite establishes 100% reliability. External sign-in, network outages, browser permissions and future Codex changes remain practical dependencies.
 
