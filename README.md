@@ -40,4 +40,6 @@ Do not run a second host process or use the original tutor concurrently for a se
 
 Version 2.0.1 also permits the empty child frame used during sign-in and makes **Reload studio** return to the private studio when an authentication page is open. The native app's ordinary studio sign-in has its own cookies; being signed into a browser does not sign into this window automatically.
 
+If sign-in leaves ChatGPT's homepage inside the MMI Studio window, choose **More (•••) → Reload studio → Continue with ChatGPT**, then select your existing account. This recovery was verified on October 16; the native lesson homepage, shared tutor history and camera recording/playback then worked.
+
 The older direct Sign in with ChatGPT implementation remains in Git history. The current UI uses only the local Codex host; the former hosted API route and direct native coaching route are disabled.

@@ -31,8 +31,8 @@ Evidence is retained in the website's ignored `outputs/` directory; synthetic re
 
 ## Remaining device-specific verification
 
-- Chrome's physical Mac camera/microphone capture and playback passed in the published Test room (details below). The Codex in-app browser still awaited its separate permission prompt. Human assessment of voice clarity and native Mac/iPhone hardware capture remain unverified.
-- The user reported signing in, but the installed Mac window still showed OpenAI's password page when inspected. After the 2.0.1 update, the native app again reached that normal password page without the blocked-frame error; the private website remained signed in separately. Native authenticated content and real device recording still need verification.
+- Chrome and the installed native Mac app both passed physical camera/microphone capture and playback in the published Test room (details below). The Codex in-app browser still awaited its separate permission prompt. Human assessment of voice clarity and physical iPhone capture remain unverified.
+- Native Mac authenticated content, the ready host indicator and synced tutor history were verified on October 16. The sign-in recovery steps and remaining reload uncertainty are recorded below.
 - Xcode setup is now complete. Native iOS simulator and signed device builds pass, and the app launches on iOS 17.2 and 26.5 simulators. Physical iPhone installation, owner sign-in and hardware testing remain pending because the device inventory contains no connected physical iPhone. A responsive web/Home Screen app is available separately.
 - Offline recordings must finish uploading before switching devices. The Mac must stay awake and online for tutoring/transcription. A sleeping Mac is shown as offline; lessons and already saved work remain available through the hosted studio.
 - No finite test suite establishes 100% reliability. External sign-in, network outages, browser permissions and future Codex changes remain practical dependencies.
@@ -57,3 +57,14 @@ Evidence is retained in the website's ignored `outputs/` directory; synthetic re
 - Browser blob export was unavailable through the download helper. A normal Save Video As dialog also left Save disabled, so the save was cancelled. No camera recording was uploaded, retained as a QA file or sent to the tutor. This device-only export attempt is not verification of the native app's file-save dialog.
 - No station, lesson, clock or learner attempt was started by this check.
 - Independently signed-in Chrome and Codex browser sessions both displayed the same saved tutor connection exchange. The final production progress read confirmed `startedAt: null` and zero attempts.
+
+## Native Mac authenticated pass — 2026-10-16
+
+- On inspection after the user reported completing sign-in, the native window contained ChatGPT's homepage, not the MMI lesson homepage. A banner reported a blocked `cdn.platform.openai.com` destination. This observation does not establish why the flow landed there; no authentication host permissions were broadened.
+- Used the existing **More → Reload studio** control to return to the private studio, then **Continue with ChatGPT** and the owner's existing account chooser. The MMI lesson homepage loaded without asking for a password again. Its native WebView URL was the expected private studio origin.
+- Settings showed **AI connection available** and **Mac host: ready**. The previously saved connection-check exchange appeared in **My tutor**, establishing shared message history with the earlier browser sessions.
+- Approved the requested native studio camera/microphone prompt. Physical camera preview and a changing microphone level appeared. A temporary ten-second check recorded while a short local spoken test phrase played. Native video controls progressed from zero to ten seconds and returned from Pause to Play at the end.
+- Left the subjective voice-clarity checkbox unchecked. No clip was uploaded, exported or sent to the tutor; leaving the device-check view discarded it. No station, lesson or learner attempt was started.
+- A subsequent reload-control test was interrupted by user activity. The next observation still showed the authenticated homepage; this is not a completed fresh-launch or reload-persistence test.
+- Saved a homepage screenshot without camera imagery at `MMI Studio/outputs/native-mac-home-2026-10-16.png`.
+- A separate read-only device check still found no physical iPhone. The v2.0.1 build 3 iPhone app passed strict signature verification, and the IPA passed archive integrity verification. Installation and hardware testing require the unlocked phone connected and trusted first.
