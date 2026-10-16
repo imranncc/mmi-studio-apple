@@ -15,7 +15,7 @@ import MMICore
                         .buttonStyle(.bordered).help("About your existing Codex tutor connection")
                     Menu {
                         Button("Open studio in browser") { model.openBrowser() }
-                        Button("Reload studio") { model.webView?.reload() }
+                        Button("Reload studio") { model.reloadStudio() }
                         Text("Keep the app open during a recording.")
                     } label: { Image(systemName: "ellipsis.circle").font(.title3) }.menuStyle(.borderlessButton)
                 }.padding(.horizontal, 18).padding(.vertical, 9).background(Color.studioCream)
