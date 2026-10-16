@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 const home=homedir(),root=join(home,'Library/Application Support/MMI Studio/host'),here=dirname(fileURLToPath(import.meta.url));
 await mkdir(root,{recursive:true,mode:0o700});await chmod(root,0o700);
 await mkdir(join(root,'runtime'),{recursive:true,mode:0o700});
-for(const file of ['host.mjs','codex.mjs','transcribe.py'])await cp(join(here,file),join(root,'runtime',file));
+for(const file of ['host.mjs','codex.mjs','delivery.mjs','transcription.mjs','transcribe.py'])await cp(join(here,file),join(root,'runtime',file));
 const label='com.example.mmistudio.tutor',plist=join(home,'Library/LaunchAgents',label+'.plist');
 await mkdir(dirname(plist),{recursive:true});
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
