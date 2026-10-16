@@ -6,7 +6,7 @@ MMI Studio uses the existing **24-hour MMI tutor** in local Codex. The private h
 
 1. Keep this Mac awake, online and signed into Codex. The personal tutor host starts at Mac login.
 2. Open the installed MMI Studio Mac app, or the private studio website. Sign into the studio using the owner's account.
-3. On iPhone, open the same website in Safari and choose Share → Add to Home Screen → Open as Web App. Saved account data syncs with the Mac. The native iOS app also builds and signs successfully; installation on a physical phone needs that phone connected and trusted in Xcode. A signed development package is retained locally at `build/MMI Studio-2.0.1.ipa`.
+3. On iPhone, install the native app through its private TestFlight invitation once tester access is enabled. No USB connection is needed. Version 2.0.1 (4) was uploaded to Apple on October 16; see [TestFlight status and installation](docs/testflight.md). The same private website is also available in Safari. Saved account data syncs with the Mac.
 4. In the studio's Settings, check that the Mac host says **ready** and enable AI tutoring. The 24-hour clock only starts when you explicitly press its start button.
 5. Finish saving a recording before switching devices. Keep the recording screen open during an answer.
 
