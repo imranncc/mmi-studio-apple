@@ -77,6 +77,12 @@ struct StudioWebView: UIViewRepresentable {
     func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
         if action.shouldPerformDownload { decisionHandler(.download); return }
         guard let url = action.request.url else { decisionHandler(.cancel); return }
+        // Authentication frames create an empty document before loading their
+        // HTTPS content. This grants no native bridge access and never replaces
+        // the top-level studio with a blank page.
+        if url.absoluteString == "about:blank", action.targetFrame?.isMainFrame == false {
+            decisionHandler(.allow); return
+        }
         if url.scheme == "blob" || StudioConfiguration.trustedPage(url) { decisionHandler(.allow); return }
         // Let the site's ordinary identity flow retain its own WKWebView cookies.
         let authHosts = ["auth.openai.com", "sentinel.openai.com", "chatgpt.com", "accounts.google.com", "login.microsoftonline.com", "appleid.apple.com"]

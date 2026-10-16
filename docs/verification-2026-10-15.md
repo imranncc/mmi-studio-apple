@@ -31,8 +31,29 @@ Evidence is retained in the website's ignored `outputs/` directory; synthetic re
 
 ## Remaining device-specific verification
 
-- Actual camera/microphone capture in the Codex in-app browser reached a permission prompt that computer-use tools cannot operate. The temporary preview was closed afterward; physical capture still needs a check in the signed-in live app. Synthetic upload/transcription tests do not establish physical microphone or camera behavior.
-- The installed Mac window still needs the user to finish its ordinary private-studio sign-in. The published web app is signed in and verified.
-- Native iOS build/install and physical iPhone testing are blocked by unfinished Xcode setup requiring the user's administrator authentication. A responsive web/Home Screen app is available separately.
+- Chrome's physical Mac camera/microphone capture and playback passed in the published Test room (details below). The Codex in-app browser still awaited its separate permission prompt. Human assessment of voice clarity and native Mac/iPhone hardware capture remain unverified.
+- The user reported signing in, but the installed Mac window still showed OpenAI's password page when inspected. After the 2.0.1 update, the native app again reached that normal password page without the blocked-frame error; the private website remained signed in separately. Native authenticated content and real device recording still need verification.
+- Xcode setup is now complete. Native iOS simulator and signed device builds pass, and the app launches on iOS 17.2 and 26.5 simulators. Physical iPhone installation, owner sign-in and hardware testing remain pending because the device inventory contains no connected physical iPhone. A responsive web/Home Screen app is available separately.
 - Offline recordings must finish uploading before switching devices. The Mac must stay awake and online for tutoring/transcription. A sleeping Mac is shown as offline; lessons and already saved work remain available through the hosted studio.
 - No finite test suite establishes 100% reliability. External sign-in, network outages, browser permissions and future Codex changes remain practical dependencies.
+
+## Follow-up device pass — 2026-10-15 evening
+
+- `xcodebuild -checkFirstLaunchStatus` returned success after the user completed setup.
+- Found a native reload error: an authentication child frame navigating to `about:blank` was rejected. Version 2.0.1 allows only that exact blank child-frame navigation. Main-frame native bridge access remains limited to the exact private studio origin. Reload now returns authentication pages to the studio's normal sign-in flow.
+- Mac release build, development signature verification, atomic replacement and launch passed. The previous installed bundle was retained in the build cache.
+- Xcode iPhone simulator Debug build and iPhone device Release build passed. The signed device app passed `codesign --verify --deep --strict`. An existing team development profile was used; no new subscription was purchased.
+- The native app installed and launched on iPhone 17 Pro / iOS 26.5 and iPhone SE / iOS 17.2 simulators. The private studio sign-in landing page rendered at both sizes. The newer simulator navigated onward to authentication. The native tutor connection sheet opened on the smaller device. These are launch/navigation checks, not authenticated phone-course or camera tests.
+- Added all four iPad orientations to resolve the device build's orientation warning. The device Release build passed again afterward.
+- Signed local iPhone package: `build/MMI Studio-2.0.1.ipa`. This is a development package for the provisioned device, not a TestFlight or App Store release.
+- Screenshot evidence is retained outside Git in `MMI Studio/outputs/native-iphone-launch.png` and `device-permission-live.png`.
+
+### Physical recording check in Chrome
+
+- Used the same private studio owner through its normal browser sign-in; no cookies or tokens were copied into the native app.
+- Approved the live studio's camera/microphone prompt for this visit, using the requested hardware access. The prompt identified the built-in MacBook Pro camera and microphone. A live microphone level appeared, and the ten-second recording control became available.
+- Recorded a device-only check while playing a short local spoken test phrase. The browser produced a 9.991866-second recording at 640×360. The clip played, advanced to its end, had `readyState: 4` and reported no media error. This used physical capture, not synthetic browser devices.
+- The user-only “I replayed this clip ... hear my voice clearly” confirmation was deliberately left unchecked. A changing input level and successful playback do not establish subjective speech clarity.
+- Browser blob export was unavailable through the download helper. A normal Save Video As dialog also left Save disabled, so the save was cancelled. No camera recording was uploaded, retained as a QA file or sent to the tutor. This device-only export attempt is not verification of the native app's file-save dialog.
+- No station, lesson, clock or learner attempt was started by this check.
+- Independently signed-in Chrome and Codex browser sessions both displayed the same saved tutor connection exchange. The final production progress read confirmed `startedAt: null` and zero attempts.

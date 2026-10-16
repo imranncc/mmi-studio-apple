@@ -6,7 +6,7 @@ MMI Studio uses the existing **24-hour MMI tutor** in local Codex. The private h
 
 1. Keep this Mac awake, online and signed into Codex. The personal tutor host starts at Mac login.
 2. Open the installed MMI Studio Mac app, or the private studio website. Sign into the studio using the owner's account.
-3. On iPhone, open the same website in Safari and choose Share → Add to Home Screen → Open as Web App. Saved account data syncs with the Mac. The native iOS target remains in this repository, but its build/install needs Xcode setup to finish.
+3. On iPhone, open the same website in Safari and choose Share → Add to Home Screen → Open as Web App. Saved account data syncs with the Mac. The native iOS app also builds and signs successfully; installation on a physical phone needs that phone connected and trusted in Xcode. A signed development package is retained locally at `build/MMI Studio-2.0.1.ipa`.
 4. In the studio's Settings, check that the Mac host says **ready** and enable AI tutoring. The 24-hour clock only starts when you explicitly press its start button.
 5. Finish saving a recording before switching devices. Keep the recording screen open during an answer.
 
@@ -37,5 +37,7 @@ Do not run a second host process or use the original tutor concurrently for a se
 ## Builds and verification
 
 `scripts/build-mac.sh` creates a development-signed Mac application without requiring full Xcode setup. It is not an App Store/notarized distribution build. `project.yml` contains both Apple targets. See `docs/verification-2026-10-15.md` for actual test coverage and device limitations.
+
+Version 2.0.1 also permits the empty child frame used during sign-in and makes **Reload studio** return to the private studio when an authentication page is open. The native app's ordinary studio sign-in has its own cookies; being signed into a browser does not sign into this window automatically.
 
 The older direct Sign in with ChatGPT implementation remains in Git history. The current UI uses only the local Codex host; the former hosted API route and direct native coaching route are disabled.

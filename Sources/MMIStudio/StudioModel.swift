@@ -10,6 +10,11 @@ import MMICore
     @Published var webTitle = "MMI Studio"
     @Published var shareURL: URL?
     weak var webView: WKWebView?
+    func reloadStudio() {
+        guard let webView else { return }
+        if StudioConfiguration.trustedPage(webView.url) { webView.reload() }
+        else { webView.load(URLRequest(url: StudioConfiguration.origin)) }
+    }
     func openBrowser(_ url: URL = StudioConfiguration.origin) {
         #if os(macOS)
         NSWorkspace.shared.open(url)
