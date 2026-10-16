@@ -8,12 +8,14 @@ The iPhone build uses TestFlight internal testing for the existing App Store Con
 - App name: MMI Studio
 - Bundle ID: `com.example.mmistudio`
 - Team: `DUMMYTEAM1`
-- Prepared release: 2.0.1 (4), iOS 17+, iPhone and iPad
+- Available release: 2.0.1 (4), iOS 17+, iPhone and iPad
 - Distribution: TestFlight Internal Only; no public App Store release or external tester group
+- Internal group: **Personal Testing**, one owner tester, automatic distribution enabled
+- Status: **Ready to Test**; owner invitation sent October 16, 2026
 
 The app still loads the existing private studio. Sign in with the same studio owner account to see saved lessons, messages, recordings and progress. Keep the Mac awake and online for Codex tutoring and local transcription. The iPhone does not receive Codex credentials or an API key.
 
-## Install when the invitation is available
+## Install from the invitation
 
 1. Install Apple's **TestFlight** app from the iPhone App Store.
 2. Open the MMI Studio TestFlight invitation on the iPhone and accept it.
@@ -33,8 +35,9 @@ The native app uses system WebKit HTTPS/authentication and links no external cry
 - Release archive succeeded and passed strict signature verification.
 - Archive metadata matches 2.0.1 (4), the expected bundle ID, iOS 17 minimum, and iPhone/iPad device families.
 - Xcode created the App Store Connect app record. Its first immediate lookup failed while the record propagated; the subsequent upload located it successfully.
-- Xcode confirmed **Upload succeeded** / **EXPORT SUCCEEDED** for 2.0.1 (4) at 03:56 Toronto time on October 16. Apple reported that the uploaded package was processing. This confirms upload acceptance, not completed processing or tester availability.
-- Tester group setup is pending App Store Connect browser sign-in. Safari is open at the owner's Apple password screen. No invitation has been sent yet; physical iPhone installation remains unverified.
+- Xcode confirmed **Upload succeeded** / **EXPORT SUCCEEDED** for 2.0.1 (4) on October 16. App Store Connect subsequently showed the processed build as **Ready to Test**.
+- Created **Personal Testing** with automatic distribution enabled, and added only the existing owner account. App Store Connect confirmed **1 Tester · 1 Build** and the owner status **Invited — Oct 16, 2026**. The Builds tab confirmed **2.0.1 (4) Internal — Ready to Test**.
+- Screenshot of the invitation confirmation: `MMI Studio/outputs/testflight-invitation-sent.png` (outside Git). Physical iPhone installation and recording remain unverified until the owner installs through TestFlight; no cable is required.
 
 ## Apple references
 
