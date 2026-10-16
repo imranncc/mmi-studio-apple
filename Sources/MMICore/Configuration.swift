@@ -2,11 +2,6 @@ import Foundation
 
 public enum StudioConfiguration {
     public static let origin = URL(string: "https://studio.example.com")!
-    public static let issuer = "https://auth.openai.com"
-    public static let authorize = URL(string: issuer + "/api/accounts/authorize")!
-    public static let token = URL(string: issuer + "/api/accounts/oauth/token")!
-    public static let resource = "https://api.openai.com/v1"
-    public static let scopes = "openid profile email offline_access resource.invoke chatgpt.tokens.use.direct"
     public static func trustedPage(_ url: URL?) -> Bool {
         guard let url else { return false }
         return url.scheme == origin.scheme && url.host == origin.host && (url.port ?? 443) == 443

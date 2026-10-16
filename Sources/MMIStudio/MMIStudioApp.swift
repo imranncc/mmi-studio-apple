@@ -11,8 +11,8 @@ import MMICore
                     Text("MMI Studio").font(.headline)
                     Spacer()
                     if model.loading { ProgressView().controlSize(.small) }
-                    Button { model.showConnection = true } label: { Label("ChatGPT", systemImage: "person.crop.circle") }
-                        .buttonStyle(.bordered).help("Manage the on-device ChatGPT connection")
+                    Button { model.showConnection = true } label: { Label("Tutor", systemImage: "person.crop.circle") }
+                        .buttonStyle(.bordered).help("About your existing Codex tutor connection")
                     Menu {
                         Button("Open studio in browser") { model.openBrowser() }
                         Button("Reload studio") { model.webView?.reload() }

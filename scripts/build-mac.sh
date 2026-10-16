@@ -9,7 +9,7 @@ python3 - "$app" <<'PY'
 import plistlib,sys
 from pathlib import Path
 d=plistlib.loads(Path('Resources/macOS-Info.plist').read_bytes())
-d.update(CFBundleIdentifier='com.example.mmistudio.mac',CFBundleExecutable='MMIStudio',CFBundleShortVersionString='1.0.0',CFBundleVersion='1')
+d.update(CFBundleIdentifier='com.example.mmistudio.mac',CFBundleExecutable='MMIStudio',CFBundleShortVersionString='2.0.0',CFBundleVersion='2')
 Path(sys.argv[1]+'/Contents/Info.plist').write_bytes(plistlib.dumps(d))
 PY
 iconset="$PWD/build/AppIcon.iconset"
