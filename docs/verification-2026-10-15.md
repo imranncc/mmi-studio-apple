@@ -31,7 +31,7 @@ Evidence is retained in the website's ignored `outputs/` directory; synthetic re
 
 ## Remaining device-specific verification
 
-- Actual camera/microphone capture in the Codex in-app browser is waiting for a permission prompt that computer-use tools cannot operate. Synthetic upload/transcription tests do not establish physical microphone or camera behavior.
+- Actual camera/microphone capture in the Codex in-app browser reached a permission prompt that computer-use tools cannot operate. The temporary preview was closed afterward; physical capture still needs a check in the signed-in live app. Synthetic upload/transcription tests do not establish physical microphone or camera behavior.
 - The installed Mac window still needs the user to finish its ordinary private-studio sign-in. The published web app is signed in and verified.
 - Native iOS build/install and physical iPhone testing are blocked by unfinished Xcode setup requiring the user's administrator authentication. A responsive web/Home Screen app is available separately.
 - Offline recordings must finish uploading before switching devices. The Mac must stay awake and online for tutoring/transcription. A sleeping Mac is shown as offline; lessons and already saved work remain available through the hosted studio.
