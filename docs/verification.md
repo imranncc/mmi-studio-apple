@@ -1,3 +1,7 @@
+# Historical verification — superseded transport
+
+The checks below describe the earlier direct-auth prototype. The current personal Codex connection and remaining limits are documented in [verification-2026-10-15.md](verification-2026-10-15.md).
+
 # Verification — 2026-10-15
 
 ## Completed

@@ -1,44 +1,26 @@
-# Native connection architecture
+# Personal Codex architecture — version 2
 
-## Existing course and sync
+The Swift Mac/iOS containers and the installable web app share the private Sites UI and the same account-owned D1/R2 data. Apple containers add normal native window, download and media-permission handling. They do not contain AI credentials or a separate AI conversation.
 
-The native window hosts the existing private website. It uses the same identity, D1 records and private R2 recordings. The native app does not copy or reinterpret the course, inferred rubric, personal evidence bank or protected exit questions. Server-side session revisions and recording ownership continue to resolve competing windows/devices. The native wrapper is deliberately small so lesson improvements arrive on both platforms together.
+```
+Phone / Mac UI → private authenticated Site → scoped job queue
+                                               ↑ outbound HTTPS
+Mac login service → local Codex app-server → existing MMI tutor
+                 → offline Whisper → requested transcript
+```
 
-## Native AI request
+The host runs as a user LaunchAgent, from Application Support. Starting its subprocess directly in Desktop caused unattended initialization to stall, so its process directory is neutral while the resumed tutor retains the OMSAS project context. No public port, inbound tunnel, subscription service, or hosted ChatGPT credential is introduced.
 
-1. The web UI detects `window.mmiNative`. In that mode `/api/coach` requests are routed to a native workflow, with no fallback to the billed web API.
-2. `/api/native-coach` prepares a short-lived job after checking identity, consent, current state and protected-attempt gates. It records the user, session revision, permitted request and original transcript when applicable.
-3. Swift receives the permitted instructions/input through a main-frame, exact-origin WKWebView bridge. It calls OpenAI's public Responses endpoint directly using the selected local ChatGPT account. Only a complete stream produces an answer.
-4. The client submits the text to complete the prepared job. The server rechecks its authorization, revision and expiration. The job claim and saved result are transactional. Replays cannot duplicate a chat; competing transcript/feedback jobs cannot both overwrite an attempt.
-5. The resulting transcript, tutor exchange or provisional feedback syncs through normal private storage. The backend never receives the native access or refresh token.
+Codex keeps its existing ChatGPT authentication. The host checks authoritative included-usage permission before each model turn and refuses paid-credit availability, explicit spending/rate-limit stops, and usage windows at 95% or more. Unknown availability fails closed. No API fallback, credit purchase or reset redemption exists.
 
-## Sign-in and account storage
+The site constructs permitted context and enforces curriculum gates before queuing. The host resumes the actual tutor for teaching; feedback runs in an ephemeral fork. External plugins and MCP servers are disabled for these app turns, model instructions prohibit tool/file access, and the process sandbox is read-only with no network tool access. The model's own connection to OpenAI is handled by Codex. These controls do not mean a model is an infallible grader: content feedback remains provisional and exact-quote validation does not establish the correctness of every judgment.
 
-The implementation follows the current Sign in with ChatGPT token-sharing documentation: fresh state/nonce/PKCE, a stable per-installation host ID, an issued client ID, and an HTTP `127.0.0.1:<port>/auth/callback` listener. ID-token signatures and issuer/audience/nonce/subject/expiry are verified with OpenAI's JWKS. Redirects are refused on credential-bearing API requests.
+Only the owner may enqueue a coaching operation. The Mac uses both the private Site service credential and a separate scoped secret. The server stores only the latter's SHA-256 digest. Browser origins are rejected on the host endpoint. OAuth tokens and these credentials never enter the web client. The site audience remains owner-private.
 
-Accounts retain separate issued-client/subject identities. Refresh is serialized, rotating tokens are saved in Keychain, and sign-out attempts remote refresh-token revocation before clearing local credentials. Tokens are device-only Keychain items and do not sync through iCloud or the website.
+One active job per learner, unguessable job/lease IDs, request fingerprints, state-revision guards and transactional completion prevent duplicate app writes. Jobs expire after 15 minutes. A completed result is retained locally until delivery succeeds; retrying delivery does not repeat inference. An interrupted model call fails rather than automatically replaying. Protected stages suppress messages, transcripts, contracts and pending responses.
 
-The app fetches eligible model names from `/v1/models`; it does not hard-code a model for subscription use. Responses use `store: false` and streaming. Plan limits produce an explicit message, never an automatic API fallback.
+Whisper small.en is installed locally with pinned compatible dependencies. Audio is decoded locally (WAV, WebM/Opus and M4A/AAC checked), and temporary downloaded copies are removed. The original recording stays in private R2. Only the transcript is sent for content feedback; vocal delivery still needs a listener.
 
-## Recording and transcription
+WKWebView permits the studio and the observed OpenAI authentication hosts, including the Sentinel frame required by normal sign-in. Native bridge operations require the exact studio origin and main frame. Authentication frames receive no tutoring or file capabilities. Unrecognized destinations are blocked with a visible explanation.
 
-The existing web recorder captures and uploads the learner's answer to the private studio. For native transcription, Swift downloads only an authorized recording with the matching studio cookies, converts it locally, and requests Apple's on-device speech recognizer in short segments. Temporary audio files are removed afterwards. Devices without the required on-device recognizer, or recordings in an unsupported local codec, get a clear failure and can use manual transcript review.
-
-This is separate from the website's API-based transcription. An AI text review sees the transcript and cannot assess voice, gaze or delivery; listener review stays separate.
-
-## Platform limits requiring device verification
-
-The desktop flow uses the system browser. The iPhone implementation uses ASWebAuthenticationSession around the loopback listener, without inventing a custom callback URI. OpenAI's documented local flow does not itself establish that this works across every iOS version. Successful physical-device sign-in, recording, speech-model availability and cross-device playback must be verified before claiming a complete iPhone release.
-
-OpenAI's preview eligibility for local clients must not be generalized into permission for a paid or remotely hosted token-sharing service. This implementation keeps inference and OAuth credentials on the device. The website's conventional API route is unchanged.
-
-## Primary references checked 2026-10-15
-
-- [OpenAI: open-source and locally hosted token sharing](https://developers.openai.com/siwc/token-sharing-open-source)
-- [OpenAI: sign-in](https://developers.openai.com/siwc/sign-in)
-- [OpenAI: profiles and sessions](https://developers.openai.com/siwc/profiles-and-sessions)
-- [OpenAI: models and inference](https://developers.openai.com/siwc/models-and-inference)
-- [OpenAI: preview limitations](https://developers.openai.com/siwc/preview-limitations)
-- [Apple: WKWebView](https://developer.apple.com/documentation/webkit/wkwebview)
-- [Apple: ASWebAuthenticationSession](https://developer.apple.com/documentation/authenticationservices/aswebauthenticationsession)
-- [Apple: Speech](https://developer.apple.com/documentation/speech)
+The native iOS target is generated but remains unbuilt while Xcode setup is blocked. The same web UI is installable through Safari on iPhone. A physical phone test is required before claiming native installation or hardware capture passed.

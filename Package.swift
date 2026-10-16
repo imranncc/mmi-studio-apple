@@ -6,7 +6,6 @@ let package = Package(
     products: [.library(name: "MMICore", targets: ["MMICore"]), .executable(name: "MMIStudio", targets: ["MMIStudio"])],
     targets: [
         .target(name: "MMICore"),
-        .executableTarget(name: "MMIStudio", dependencies: ["MMICore"]),
-        .executableTarget(name: "MMICoreChecks", dependencies: ["MMICore"])
+        .executableTarget(name: "MMIStudio", dependencies: ["MMICore"])
     ]
 )

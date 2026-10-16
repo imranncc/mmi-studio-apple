@@ -33,7 +33,5 @@
 	<string>Record your own MMI practice responses.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
-	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Transcribe your practice recording on this device. MMI Studio requires on-device recognition and will not send it to Apple’s speech servers.</string>
 </dict>
 </plist>

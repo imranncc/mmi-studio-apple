@@ -20,7 +20,6 @@ struct StudioWebView: UIViewRepresentable {
 
 @MainActor final class StudioWebCoordinator: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandlerWithReply, WKDownloadDelegate {
     let model: StudioModel
-    private var work: Task<Any, Error>?
     private var destinations: [ObjectIdentifier: URL] = [:]
     init(model: StudioModel) { self.model = model }
     func makeWebView() -> WKWebView {
@@ -34,6 +33,12 @@ struct StudioWebView: UIViewRepresentable {
         config.userContentController.addScriptMessageHandler(self, contentWorld: .page, name: "mmi")
         let origin = StudioConfiguration.origin.absoluteString
         let script = """
+        if (window.top === window && location.hostname === 'auth.openai.com') {
+          for (const kind of ['error', 'unhandledrejection']) window.addEventListener(kind, event => {
+            const message = String(event.message || event.reason?.message || 'Sign-in script did not finish').slice(0,180);
+            window.webkit.messageHandlers.mmi.postMessage({method:'signin-diagnostic', message});
+          });
+        }
         if (window.top === window && location.origin === '\(origin)') {
           Object.defineProperty(window, 'mmiNative', {value: Object.freeze({
             call: body => window.webkit.messageHandlers.mmi.postMessage(body)
@@ -57,56 +62,27 @@ struct StudioWebView: UIViewRepresentable {
     }
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage,
                                replyHandler: @escaping (Any?, String?) -> Void) {
+        if message.frameInfo.isMainFrame, message.webView?.url?.host == "auth.openai.com",
+           let body = message.body as? [String: Any], body["method"] as? String == "signin-diagnostic" {
+            model.error = "Sign-in could not continue: " + String((body["message"] as? String ?? "Please use your browser.").prefix(180))
+            replyHandler(["received": true], nil); return
+        }
         guard message.frameInfo.isMainFrame, StudioConfiguration.trustedPage(message.frameInfo.request.url),
               StudioConfiguration.trustedPage(message.webView?.url), let body = message.body as? [String: Any],
               let method = body["method"] as? String else { replyHandler(nil, "This page cannot access the native tutor."); return }
         if method == "status" { replyHandler(model.status, nil); return }
         if method == "settings" { model.showConnection = true; replyHandler(["opened": true], nil); return }
-        guard ["respond", "transcribe"].contains(method), work == nil, !model.working else { replyHandler(nil, "Wait for the current connection or tutoring request to finish."); return }
-        guard model.client?.active?.connected == true else { replyHandler(nil, "Connect your ChatGPT plan in the app's connection settings first."); return }
-        model.working = true
-        let task = Task<Any, Error> { [self] in
-            if method == "respond" {
-                guard let instructions = body["instructions"] as? String, let input = body["input"] as? [[String: Any]], let client = model.client else { throw StudioError.message("The tutor request was incomplete.") }
-                let text = try await client.respond(instructions: instructions, input: input)
-                return ["text": text, "source": "chatgpt-plan"]
-            }
-            guard let path = body["audioPath"] as? String, let view = message.webView else { throw StudioError.message("The recording request was incomplete.") }
-            let url = try StudioConfiguration.recordingURL(path)
-            let cookies = await view.configuration.websiteDataStore.httpCookieStore.allCookies()
-            let allowed = cookies.filter { cookie in
-                let domain = cookie.domain.hasPrefix(".") ? String(cookie.domain.dropFirst()) : cookie.domain
-                return (url.host == domain || url.host!.hasSuffix("." + domain)) && url.path.hasPrefix(cookie.path) && (cookie.expiresDate ?? .distantFuture) > Date()
-            }
-            var request = URLRequest(url: url); request.timeoutInterval = 90
-            for (key, value) in HTTPCookie.requestHeaderFields(with: allowed) { request.setValue(value, forHTTPHeaderField: key) }
-            let config = URLSessionConfiguration.ephemeral; config.httpShouldSetCookies = false
-            let session = URLSession(configuration: config, delegate: RecordingRedirects(), delegateQueue: nil)
-            defer { session.invalidateAndCancel() }
-            let (file, response) = try await session.download(for: request)
-            guard let http = response as? HTTPURLResponse, http.statusCode == 200, StudioConfiguration.trustedPage(http.url),
-                  let mime = http.mimeType, mime.hasPrefix("audio/") || mime.hasPrefix("video/"),
-                  (try file.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0) <= 26_214_400 else { throw StudioError.message("The saved recording could not be downloaded. Check your studio sign-in.") }
-            let copy = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + (mime.contains("webm") ? ".webm" : ".mp4"))
-            try FileManager.default.moveItem(at: file, to: copy); defer {try? FileManager.default.removeItem(at: copy)}
-            let text = try await model.transcriber.transcribe(copy)
-            return ["text": text, "source": "apple-on-device"]
-        }
-        work = task
-        Task {
-            defer { work = nil; model.working = false }
-            do { replyHandler(try await task.value, nil) }
-            catch { replyHandler(nil, error.localizedDescription) }
-        }
+        replyHandler(nil, "The studio now sends tutoring requests to your existing Codex host. Reload the studio.")
     }
     func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
         if action.shouldPerformDownload { decisionHandler(.download); return }
         guard let url = action.request.url else { decisionHandler(.cancel); return }
         if url.scheme == "blob" || StudioConfiguration.trustedPage(url) { decisionHandler(.allow); return }
         // Let the site's ordinary identity flow retain its own WKWebView cookies.
-        let authHosts = ["auth.openai.com", "chatgpt.com", "accounts.google.com", "login.microsoftonline.com", "appleid.apple.com"]
+        let authHosts = ["auth.openai.com", "sentinel.openai.com", "chatgpt.com", "accounts.google.com", "login.microsoftonline.com", "appleid.apple.com"]
         if url.scheme == "https", let host = url.host, authHosts.contains(host) { decisionHandler(.allow); return }
         if action.navigationType == .linkActivated, url.scheme == "https" || url.scheme == "mailto" { model.openBrowser(url) }
+        else { model.error = "The sign-in tried to open an unsupported destination (\(url.host ?? url.scheme ?? "unknown")). Open the studio in your browser if sign-in cannot continue." }
         decisionHandler(.cancel)
     }
     func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) { model.loading = true; model.error = nil }
@@ -152,8 +128,4 @@ struct StudioWebView: UIViewRepresentable {
         panel.begin { completionHandler($0 == .OK ? panel.urls : nil) }
     }
     #endif
-}
-
-private final class RecordingRedirects: NSObject, URLSessionTaskDelegate, @unchecked Sendable {
-    func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse, newRequest request: URLRequest, completionHandler: @escaping (URLRequest?) -> Void) { completionHandler(nil) }
 }

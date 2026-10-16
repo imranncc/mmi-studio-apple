@@ -1,42 +1,41 @@
-# MMI Studio for iPhone and Mac
+# MMI Studio — personal Mac and phone app
 
-A SwiftUI app that keeps MMI Studio's existing lessons, exercises, personal library, recording interface and protected test. A WKWebView displays the private studio, while native Swift handles the ChatGPT-plan connection and on-device transcription.
+MMI Studio uses the existing **24-hour MMI tutor** in local Codex. The private hosted studio stores lessons, recordings, messages and progress for the same signed-in owner on Mac and phone. There is no MMI subscription and no OpenAI API-key fallback.
 
-**Private studio:** https://studio.example.com
+## Everyday use
 
-## Use the app
+1. Keep this Mac awake, online and signed into Codex. The personal tutor host starts at Mac login.
+2. Open the installed MMI Studio Mac app, or the private studio website. Sign into the studio using the owner's account.
+3. On iPhone, open the same website in Safari and choose Share → Add to Home Screen → Open as Web App. Saved account data syncs with the Mac. The native iOS target remains in this repository, but its build/install needs Xcode setup to finish.
+4. In the studio's Settings, check that the Mac host says **ready** and enable AI tutoring. The 24-hour clock only starts when you explicitly press its start button.
+5. Finish saving a recording before switching devices. Keep the recording screen open during an answer.
 
-1. Open **MMI Studio** and sign into the private studio with its owner account. This retrieves the same progress and recordings as the website.
-2. Open **ChatGPT → Connection**. If macOS asks for access to this app's saved connection, complete the system prompt yourself. Never share the password with a tutor or agent.
-3. Choose **Continue with ChatGPT**, choose the account with your subscription, and review OpenAI's consent screen. The app discovers the models permitted for that account.
-4. Enable AI tutoring in the studio's Settings when ready. The native app uses the ChatGPT plan; it does not fall back to an API key. Plan allowances and any separately authorized credits are controlled in ChatGPT's usage settings.
-5. Practice normally. Saved progress, recordings and feedback sync through the same private backend. Recording and live transcription require device permission. Transcription is on-device only and fails clearly when the language/model or audio format is unavailable.
+Site: https://studio.example.com
 
-The studio login and the native tutor connection are separate. Sign into the same studio account on each device; connect the ChatGPT tutor separately on each device. An internet connection is required. This is not an offline course cache.
+## How tutoring works
 
-## Build
+The Mac runs Codex app-server over local standard input/output using Codex's existing ChatGPT sign-in. It resumes tutor thread `00000000-0000-4000-8000-000000000001`. A private outbound HTTPS queue carries permitted requests from the studio to this Mac. No Codex network listener is opened and no ChatGPT token is copied to the phone or hosted backend.
 
-Open `MMI Studio.xcodeproj`. Select **MMI Studio iOS** or **MMI Studio Mac**. The project is configured for the owner's existing Apple development team; choose another team if building under another account. iPhone installation requires Xcode setup, a provisioning profile and a selected device. No App Store or TestFlight release has been made.
+Each request includes current permitted app state, lesson and selected personal source material. The original tutor conversation is retained. App turns do not read arbitrary project files, use external tools or write progress files. App state is authoritative; old Markdown progress logs can be stale. Feedback uses an ephemeral copy of the tutor so scoring contracts do not enter the main tutoring conversation. QA uses separate ephemeral copies and the local emulator.
 
-`project.yml` is the XcodeGen source. Regenerate the checked-in project with `xcodegen generate` after changing it.
+The host checks included usage before each model turn. It pauses if included usage is unavailable, credits are present, or a reported usage window is at least 95% consumed. It never buys credits, redeems resets or calls a paid API fallback. This is conservative: if credits are added elsewhere, the host stops rather than risk using them. Existing ChatGPT plan limits still apply.
 
-For a local Mac development build using the installed command-line tools:
+Recordings requested for transcription are downloaded privately to the Mac and transcribed with local Whisper (`small.en`). Temporary audio copies are deleted after transcription. The local model is installed once; runtime transcription is offline. Machine transcripts still need comparison with the recording.
 
-```sh
-swift run MMICoreChecks
-zsh scripts/build-mac.sh
-```
+## Host maintenance
 
-The script signs with the owner's existing Apple Development identity and outputs `~/Library/Caches/MMIStudioBuild/MMI Studio.app`. `MMI_SIGN_IDENTITY` can select a different available development identity. This local build is not a notarized distribution build. The Xcode Mac target has an App Sandbox entitlement set; the command-line development packaging script does not enable App Sandbox and is tested separately.
+Runtime and private configuration: `~/Library/Application Support/MMI Studio/host/` (directory 0700, configuration/results 0600). The config contains a Site service credential and a separate scoped host credential. Never commit or paste it into chat.
 
-## Implementation boundaries
+- LaunchAgent: `~/Library/LaunchAgents/com.example.mmistudio.tutor.plist`
+- Status: `host/status.json`; diagnostic events: `host/host.log`.
+- Reinstall updated runtime: `node Host/install-service.mjs`.
+- Stop: `launchctl bootout gui/$(id -u)/com.example.mmistudio.tutor`.
+- Start again: `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.example.mmistudio.tutor.plist`.
 
-- No personal ABS/essay documents, exit-test content or API keys are bundled in this repository.
-- The website sends only permitted current context through the native bridge. The server authorizes each operation and validates returned results before saving.
-- OAuth tokens stay in device Keychain. No token is supplied to JavaScript, the hosted backend, logs or GitHub.
-- The bridge accepts only main-frame messages from the exact private studio origin. Recording downloads are restricted to the authenticated studio's audio endpoint.
-- The ordinary website's existing API connection remains separate and can incur API charges. Native mode has no API fallback.
-- Native result provenance is client-reported, not cryptographic proof of an OpenAI response. Scores are provisional coaching, not a school's actual rubric. A text-only model never rates vocal delivery.
-- Baseline and exit-test gates, learner consent and revision checks remain enforced on the server. A test preparation request does not expose future prompts.
+Do not run a second host process or use the original tutor concurrently for a separate lesson. The host is private personal software, not a multiuser or public AI service. Codex app-server interfaces can change with Codex updates; rerun verification after an update.
 
-See [verification and remaining setup](docs/verification.md) and [architecture](docs/architecture.md).
+## Builds and verification
+
+`scripts/build-mac.sh` creates a development-signed Mac application without requiring full Xcode setup. It is not an App Store/notarized distribution build. `project.yml` contains both Apple targets. See `docs/verification-2026-10-15.md` for actual test coverage and device limitations.
+
+The older direct Sign in with ChatGPT implementation remains in Git history. The current UI uses only the local Codex host; the former hosted API route and direct native coaching route are disabled.
